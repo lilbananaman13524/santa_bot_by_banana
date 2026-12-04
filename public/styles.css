@@ -1,0 +1,413 @@
+  #santa-concept {
+    --paper: #f7ecdb;
+    --surface: #fff7e9;
+    --ink: #2e201b;
+    --secondary-ink: #634b3b;
+    --fine-line: #d8bd9e;
+    --berry: #861b37;
+    --berry-deep: #641029;
+    --fir: #124333;
+    --fir-deep: #082c23;
+    --gold: #e9bd73;
+    --bronze: #9b6530;
+    --foil: linear-gradient(115deg, #ab7235, #f8dca2 49%, #c08745 86%);
+    font: 400 16px/1.5 system-ui, sans-serif;
+  }
+  #santa-concept *, #santa-concept *::before, #santa-concept *::after { box-sizing: border-box; }
+  #santa-concept [hidden] { display: none !important; }
+  #santa-concept button, #santa-concept input, #santa-concept textarea { font: inherit; }
+  #santa-concept button { cursor: pointer; }
+  #santa-concept button:disabled { cursor: default; opacity: .63; }
+  #santa-concept button:focus-visible, #santa-concept input:focus-visible, #santa-concept textarea:focus-visible, #santa-concept summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  #santa-concept .santa-page { color-scheme: light; color: var(--ink); background: var(--paper); }
+  #santa-concept .santa-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem clamp(1rem, 5%, 3rem);
+    border-bottom: 3px double var(--fine-line);
+  }
+  #santa-concept .santa-brand, #santa-concept .santa-link { background: none; border: 0; color: var(--fir); padding: .35rem 0; }
+  #santa-concept .santa-brand { display: flex; align-items: center; gap: .55rem; font: 700 1.25rem/1.2 Georgia, serif; text-align: left; }
+  #santa-concept .santa-link { text-decoration: underline; text-underline-offset: .23em; }
+  #santa-concept h1, #santa-concept h2, #santa-concept p { margin: 0; }
+  #santa-concept h1, #santa-concept h2 { font-family: Georgia, serif; font-weight: 400; overflow-wrap: anywhere; }
+  #santa-concept h1 { font-size: clamp(2.1rem, 5.2vw, 3.65rem); line-height: 1.06; letter-spacing: -.025em; }
+  #santa-concept h2 { font-size: 1.45rem; line-height: 1.15; }
+  #santa-concept .santa-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 29rem;
+    padding: 3.2rem 1.5rem 5.3rem;
+    background: radial-gradient(ellipse at 50% 40%, var(--surface), transparent 73%), var(--paper);
+  }
+  #santa-concept .santa-hero::before { content: ''; position: absolute; z-index: -1; inset: .7rem; border: 1px solid #d8bd9eaa; pointer-events: none; }
+  #santa-concept .santa-intro { display: grid; justify-items: center; gap: 1.2rem; text-align: center; }
+  #santa-concept .santa-intro h1 { font-size: clamp(2.8rem, 8.3vw, 5.85rem); color: var(--berry-deep); line-height: .96; letter-spacing: -.045em; }
+  #santa-concept .santa-intro p { max-width: 43ch; color: var(--secondary-ink); }
+  #santa-concept .santa-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+  #santa-concept .santa-primary, #santa-concept .santa-secondary { min-height: 44px; padding: .58rem .9rem; border-radius: .25rem; border: 1px solid var(--berry); font-weight: 600; }
+  #santa-concept .santa-primary { background: var(--berry); color: var(--surface); box-shadow: inset 0 0 0 2px var(--berry), inset 0 0 0 3px #f4c38f55; }
+  #santa-concept .santa-primary:hover { background: var(--berry-deep); }
+  #santa-concept .santa-secondary { background: transparent; color: var(--berry); }
+  #santa-concept .santa-primary:focus-visible { outline-color: var(--berry); }
+  #santa-concept .santa-spark {
+    display: inline-block;
+    width: .82rem;
+    aspect-ratio: 1;
+    flex: none;
+    background: var(--foil);
+    clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  }
+  #santa-concept .santa-foil-rule { display: flex; align-items: center; gap: .45rem; }
+  #santa-concept .santa-foil-rule::before, #santa-concept .santa-foil-rule::after { content: ''; width: 1.7rem; height: 1px; background: var(--bronze); }
+  #santa-concept .santa-winter { position: absolute; z-index: -1; inset: 0; pointer-events: none; color: var(--bronze); }
+  #santa-concept .santa-winter > span { position: absolute; }
+  #santa-concept .santa-flake, #santa-concept .santa-flake::before, #santa-concept .santa-flake::after {
+    width: 1.6rem; height: 1px; background: currentColor;
+  }
+  #santa-concept .santa-flake::before, #santa-concept .santa-flake::after { content: ''; position: absolute; inset: 0; }
+  #santa-concept .santa-flake::before { transform: rotate(60deg); }
+  #santa-concept .santa-flake::after { transform: rotate(-60deg); }
+  #santa-concept .santa-winter .santa-flake:first-child { top: 17%; left: 12%; opacity: .48; }
+  #santa-concept .santa-winter .santa-flake:nth-child(2) { top: 23%; right: 13%; opacity: .43; transform: scale(.66) rotate(15deg); }
+  #santa-concept .santa-winter .santa-spark:nth-child(3) { bottom: 17%; left: 9%; width: .68rem; }
+  #santa-concept .santa-winter .santa-spark:nth-child(4) { top: 35%; right: 8%; width: .55rem; }
+  #santa-concept .santa-tree-button {
+    position: absolute;
+    right: clamp(1.25rem, 4.5vw, 3rem);
+    bottom: 1.3rem;
+    display: grid;
+    justify-items: center;
+    padding: .2rem .4rem;
+    border: 0;
+    background: transparent;
+    color: var(--fir);
+  }
+  #santa-concept .santa-tree { position: relative; display: block; width: 6rem; aspect-ratio: .83; }
+  #santa-concept .santa-tree-trunk { position: absolute; width: 9%; height: 16%; top: 73%; left: 45.5%; border-radius: .1rem; background: #875632; }
+  #santa-concept .santa-tree-tier {
+    position: absolute; left: 50%; width: 90%; height: 44%; top: 38%; transform: translateX(-50%);
+    background: linear-gradient(90deg, #245740, var(--fir) 50%, var(--fir-deep));
+    clip-path: polygon(50% 0, 77% 55%, 71% 53%, 88% 79%, 83% 75%, 100% 97%, 66% 91%, 49% 100%, 30% 91%, 0 96%, 19% 73%, 11% 78%, 31% 52%, 24% 54%);
+  }
+  #santa-concept .santa-tree-tier:nth-child(3) { width: 72%; top: 24%; height: 39%; }
+  #santa-concept .santa-tree-tier:nth-child(4) { width: 51%; top: 10%; height: 34%; }
+  #santa-concept .santa-tree-decor { position: absolute; inset: 0; visibility: hidden; }
+  #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-decor { visibility: visible; }
+  #santa-concept .santa-tree-decor .santa-spark { position: absolute; top: 1%; left: 41%; width: 18%; background: #eabe63; }
+  #santa-concept .santa-tree-garland {
+    --cord-delay: 0s;
+    --cord-start: inset(0 100% 0 0);
+    position: absolute; top: 21%; left: 39%; width: 25%; height: 12%; transform: rotate(13deg);
+  }
+  #santa-concept .santa-tree-garland::before { content: ''; position: absolute; inset: 0; border-bottom: 1px solid #d6aa66; border-radius: 50%; }
+  #santa-concept .santa-tree-garland:nth-child(2) {
+    --cord-delay: .32s;
+    --cord-start: inset(0 0 0 100%);
+    top: 35%; left: 29%; width: 43%; height: 17%; transform: rotate(-9deg);
+  }
+  #santa-concept .santa-tree-garland:nth-child(3) { --cord-delay: .64s; top: 51%; left: 20%; width: 61%; height: 18%; }
+  #santa-concept .santa-tree-light {
+    position: absolute; top: var(--y); left: var(--x); width: .25rem; aspect-ratio: 1;
+    border-radius: 50%; background-color: #fff3c3; box-shadow: 0 0 .24rem .07rem #ffc762;
+    transform: translate(-50%, -50%);
+  }
+  #santa-concept .santa-tree-garland:nth-child(2) .santa-tree-light:nth-child(odd) { background-color: #ffbeb1; box-shadow: 0 0 .23rem .06rem #ef865c; }
+  #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-garland::before {
+    animation: santa-lay-cord .48s cubic-bezier(.25,.55,.3,1) var(--cord-delay) both;
+  }
+  #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-light {
+    animation: santa-switch-light .4s ease-out var(--light-delay) both;
+  }
+  #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-ornament,
+  #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-decor .santa-spark {
+    animation: santa-settle-ornament .4s ease-out .85s both;
+  }
+  @keyframes santa-lay-cord {
+    from { clip-path: var(--cord-start); transform: translateY(-45%); }
+    to { clip-path: inset(0); transform: translateY(0); }
+  }
+  @keyframes santa-switch-light {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @keyframes santa-settle-ornament {
+    from { opacity: 0; transform: translateY(-.3rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-garland::before,
+    #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-light,
+    #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-ornament,
+    #santa-concept .santa-tree-button[aria-pressed="true"] .santa-tree-decor .santa-spark { animation: none; }
+  }
+  #santa-concept .santa-tree-ornament { position: absolute; top: 41%; left: 36%; width: 7%; aspect-ratio: 1; background: radial-gradient(circle at 30% 25%, #f6a1a0, #9f2347 67%); border-radius: 50%; }
+  #santa-concept .santa-tree-ornament:nth-child(5) { top: 54%; left: 59%; }
+  #santa-concept .santa-tree-ornament:nth-child(6) { top: 67%; left: 28%; }
+  #santa-concept .santa-pine {
+    display: block;
+    position: absolute;
+    width: 46%;
+    aspect-ratio: 2.15;
+    background: repeating-linear-gradient(169deg, #5c865b 0 1px, #2d6549 1px 4px);
+    clip-path: polygon(0 53%, 17% 48%, 3% 18%, 30% 44%, 21% 0, 42% 42%, 43% 5%, 55% 41%, 65% 11%, 69% 42%, 86% 20%, 81% 44%, 100% 52%, 79% 58%, 94% 82%, 66% 63%, 70% 91%, 57% 63%, 47% 100%, 43% 63%, 25% 94%, 28% 62%, 5% 82%, 14% 60%);
+  }
+  #santa-concept .santa-form-view { max-width: 36rem; margin-inline: auto; padding: clamp(1.25rem, 5%, 3rem); }
+  #santa-concept form { display: grid; gap: 1rem; margin-block-start: 1.5rem; justify-items: start; }
+  #santa-concept label:not(.santa-check), #santa-concept form details { display: grid; gap: .35rem; width: 100%; min-width: 0; }
+  #santa-concept input:not([type="checkbox"]), #santa-concept textarea {
+    width: 100%; min-width: 0; padding: .55rem .65rem; border: 1px solid #aa9784;
+    border-radius: .3rem; background: var(--surface); color: var(--ink);
+  }
+  #santa-concept .santa-check { display: flex; align-items: center; gap: .55rem; min-height: 44px; }
+  #santa-concept .santa-check input { accent-color: var(--fir); width: 1.15rem; height: 1.15rem; }
+  #santa-concept details { border-top: 1px solid var(--fine-line); }
+  #santa-concept details > :not(summary) { margin-block: .6rem; }
+  #santa-concept summary { padding: .6rem 0; color: var(--fir); cursor: pointer; }
+  #santa-concept .santa-room { padding: clamp(1.25rem, 5%, 3rem); }
+  #santa-concept .santa-room-heading { display: grid; gap: .5rem; margin-bottom: 1.55rem; padding-bottom: 1.1rem; border-bottom: 3px double var(--fine-line); }
+  #santa-concept .santa-room-heading h1 { color: var(--berry-deep); }
+  #santa-concept .santa-key { margin-bottom: 1rem; }
+  #santa-concept .santa-key input { max-width: 17rem; }
+  #santa-concept .santa-status { display: flex; align-items: center; gap: .45rem; color: var(--fir); font-weight: 600; }
+  #santa-concept .santa-status .santa-spark { width: .68rem; }
+  #santa-concept .santa-room-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; gap: clamp(1.2rem, 4vw, 2.7rem); }
+  #santa-concept .santa-room-feature {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: start;
+    gap: .85rem; padding: clamp(1.15rem, 4vw, 2rem); border-radius: .55rem; overflow-wrap: anywhere;
+  }
+  #santa-concept .santa-room-feature::before { content: ''; position: absolute; z-index: -1; inset: .42rem; border-radius: .28rem; pointer-events: none; }
+  #santa-concept .santa-invite {
+    background: radial-gradient(ellipse at 99% 7%, #efcb91aa, transparent 53%), #f8e6ce;
+    border: 1px solid #d5ab7c;
+    box-shadow: .2rem .4rem 1rem #70401b12;
+  }
+  #santa-concept .santa-invite::before { border: 1px solid #b9865285; }
+  #santa-concept .santa-invite h2 { color: var(--berry-deep); }
+  #santa-concept .santa-invite-art, #santa-concept .santa-recipient-art { position: relative; width: 7rem; height: 3.65rem; }
+  #santa-concept .santa-invite-art .santa-pine { left: 36%; top: 3%; width: 64%; transform: rotate(-35deg); }
+  #santa-concept .santa-invite-art .santa-envelope { position: absolute; top: 24%; left: 7%; transform: rotate(-11deg); }
+  #santa-concept .santa-invite-art .santa-spark { position: absolute; top: 2%; right: 12%; }
+  #santa-concept .santa-code { display: inline-block; padding: .08rem .4rem; margin-left: .2rem; border-block: 1px solid #c99767; color: var(--berry-deep); letter-spacing: .13em; }
+  #santa-concept .santa-invite-link { min-width: 0; width: 100%; }
+  #santa-concept .santa-room-side > section { margin-block-end: .75rem; }
+  #santa-concept .santa-count { color: var(--secondary-ink); font-size: .85em; }
+  #santa-concept .santa-players { padding: 0; margin: .55rem 0; list-style: none; }
+  #santa-concept .santa-players li { display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--fine-line); overflow-wrap: anywhere; }
+  #santa-concept .santa-players span, #santa-concept .santa-note { color: var(--secondary-ink); font-size: .875rem; }
+  #santa-concept .santa-note { margin-block: .6rem; }
+  #santa-concept .santa-recipient {
+    background: radial-gradient(ellipse at 86% 0, #286049, transparent 57%), linear-gradient(145deg, var(--fir), var(--fir-deep));
+    box-shadow: .2rem .42rem 1rem #153f302d;
+    color: var(--surface);
+  }
+  #santa-concept .santa-recipient::before { border: 3px double #e6ba72a6; }
+  #santa-concept .santa-recipient h2 { font-size: clamp(2.5rem, 6vw, 4rem); }
+  #santa-concept .santa-envelope {
+    display: block; position: relative; width: 4.2rem; height: 2.7rem; border-radius: .15rem;
+    background: linear-gradient(28deg, transparent 43%, #a16733aa 45%, transparent 48%) left top / 51% 58% no-repeat,
+      linear-gradient(-28deg, transparent 43%, #a16733aa 45%, transparent 48%) right top / 51% 58% no-repeat,
+      linear-gradient(135deg, #f8dca6, #dfa759);
+    box-shadow: 0 .25rem .4rem #3424163b;
+  }
+  #santa-concept .santa-envelope::after {
+    content: ''; position: absolute; top: 37%; left: 41%; width: 18%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 34% 26%, #ab3650, var(--berry-deep));
+    border: 1px solid #ca5a6e;
+    box-shadow: 0 1px 2px #32151280;
+  }
+  #santa-concept .santa-recipient-art .santa-envelope { top: 12%; left: 7%; transform: rotate(-7deg); }
+  #santa-concept .santa-recipient-art .santa-spark { position: absolute; top: 4%; right: 17%; width: 1rem; }
+  #santa-concept .santa-progress { display: grid; gap: .35rem; }
+  #santa-concept progress { width: 100%; height: .75rem; border: 0; accent-color: var(--fir); }
+  #santa-concept progress::-webkit-progress-bar { background-color: #e6d3bc; }
+  #santa-concept progress::-webkit-progress-value { background-color: var(--fir); }
+  #santa-concept progress::-moz-progress-bar { background-color: var(--fir); }
+  #santa-concept .santa-date p { margin-top: .35rem; }
+  @media (max-width: 620px) {
+    #santa-concept .santa-room-grid { grid-template-columns: minmax(0, 1fr); }
+    #santa-concept .santa-hero { min-height: auto; padding: 2.5rem 1.5rem 1.15rem; gap: .7rem; }
+    #santa-concept .santa-tree-button { position: relative; inset: auto; justify-self: end; }
+    #santa-concept .santa-tree { width: 4.5rem; }
+    #santa-concept .santa-winter .santa-flake:first-child { top: 12%; left: 9%; }
+    #santa-concept .santa-winter .santa-flake:nth-child(2) { top: 14%; right: 9%; }
+    #santa-concept .santa-winter .santa-spark:nth-child(4) { display: none; }
+  }
+  @media (max-width: 380px) {
+    #santa-concept .santa-actions { display: grid; width: 100%; }
+  }
+  body { margin: 0; background: #f7ecdb; }
+  #santa-concept .santa-page { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
+  #santa-content { min-width: 0; }
+  #santa-concept .santa-hero { min-height: max(29rem, calc(100svh - 3.6rem)); }
+  #santa-concept .santa-room { width: min(100%, 71rem); margin-inline: auto; }
+  #santa-concept .santa-form-view { width: min(100%, 36rem); margin-block: clamp(0rem, 3vw, 2rem); }
+  #santa-concept .santa-create-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    align-items: start;
+    gap: clamp(1.75rem, 6vw, 5rem);
+    width: min(100%, 62rem);
+    max-width: none;
+  }
+  #santa-concept .santa-photo-stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    width: min(100%, 23rem);
+    justify-self: center;
+    padding-block: .45rem;
+  }
+  #santa-concept .santa-photo-slot {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(55%) scale(.68);
+    transform-origin: center bottom;
+    transition: transform .48s ease .18s, opacity .28s ease .18s, visibility 0s .66s;
+  }
+  #santa-concept .santa-photo-print {
+    position: relative;
+    width: calc(100% - 1.5rem);
+    margin: .55rem auto .7rem;
+    padding: .6rem .6rem .4rem;
+    border: 3px double #b98952;
+    background: linear-gradient(135deg, #fff8eb, #f8e9d1);
+    box-shadow: .1rem .5rem 1rem #70401b30;
+    transform: rotate(4deg);
+    transition: transform .48s cubic-bezier(.2,.7,.25,1) .18s;
+  }
+  #santa-concept .santa-photo-print::before,
+  #santa-concept .santa-photo-print::after {
+    content: '';
+    position: absolute;
+    width: .68rem;
+    height: .68rem;
+    background: var(--foil);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+  #santa-concept .santa-photo-print::before { top: .05rem; left: .05rem; }
+  #santa-concept .santa-photo-print::after { top: .05rem; right: .05rem; }
+  #santa-concept .santa-photo-print img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #861b3760;
+  }
+  #santa-concept .santa-photo-stamp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .42rem;
+    padding-top: .42rem;
+  }
+  #santa-concept .santa-photo-stamp::before,
+  #santa-concept .santa-photo-stamp::after { content: ''; width: 1.45rem; height: 1px; background: var(--bronze); opacity: .63; }
+  #santa-concept .santa-photo-stamp .santa-spark { width: .72rem; }
+  #santa-concept .santa-photo-stage:has([aria-expanded="true"]) .santa-photo-print {
+    transform: rotate(-3deg);
+  }
+  #santa-concept .santa-photo-envelope {
+    position: relative;
+    justify-self: center;
+    width: min(76%, 15rem);
+    aspect-ratio: 1.65;
+    padding: 0;
+    margin-top: -.5rem;
+    border: 1px solid #ba8c57;
+    border-radius: .26rem;
+    color: var(--berry-deep);
+    background:
+      linear-gradient(146deg, transparent 49.4%, #b5854d99 50%, transparent 50.6%) bottom left / 51% 85% no-repeat,
+      linear-gradient(214deg, transparent 49.4%, #b5854d99 50%, transparent 50.6%) bottom right / 51% 85% no-repeat,
+      linear-gradient(145deg, #f8dca6, #dda967);
+    box-shadow: 0 .55rem 1.2rem #70401b34;
+    transform: translateY(-45%) rotate(-5deg);
+    transition: transform .48s ease;
+  }
+  #santa-concept .santa-photo-envelope[aria-expanded="false"]:hover { transform: translateY(-49%) rotate(-3deg); }
+  #santa-concept .santa-photo-flap {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 66%;
+    clip-path: polygon(0 0, 100% 0, 51% 100%, 49% 100%);
+    background: linear-gradient(160deg, #fce6b8, #d4a36a);
+    transform-origin: top;
+    transition: transform .34s ease, opacity .18s ease;
+  }
+  #santa-concept .santa-photo-seal {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 17%;
+    aspect-ratio: 1;
+    top: 62%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid #ba5369;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 26%, #ad3b55, var(--berry-deep));
+    box-shadow: 0 .12rem .25rem #32151280;
+    transition: opacity .16s ease;
+  }
+  #santa-concept .santa-photo-seal .santa-spark { width: 52%; }
+  #santa-concept .santa-photo-stage:has([aria-expanded="true"]) .santa-photo-slot {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: .18s, .18s, 0s;
+  }
+  #santa-concept .santa-photo-envelope[aria-expanded="true"] { transform: translateY(-.1rem) rotate(1deg) scale(.91); transform-origin: center top; }
+  #santa-concept .santa-photo-envelope[aria-expanded="true"] .santa-photo-flap { transform: perspective(16rem) rotateX(175deg); opacity: 0; transition-delay: 0s, .18s; }
+  #santa-concept .santa-photo-envelope[aria-expanded="true"] .santa-photo-seal { opacity: 0; }
+  @media (max-width: 700px) {
+    #santa-concept .santa-create-view { grid-template-columns: minmax(0, 1fr); width: min(100%, 36rem); }
+    #santa-concept .santa-photo-stage {
+      grid-template-rows: 0fr auto;
+      transition: grid-template-rows .48s ease .14s;
+    }
+    #santa-concept .santa-photo-stage:has([aria-expanded="true"]) { grid-template-rows: 1fr auto; }
+    #santa-concept .santa-photo-slot { overflow: clip; }
+    #santa-concept .santa-photo-envelope[aria-expanded="false"] { transform: rotate(-5deg); }
+    #santa-concept .santa-photo-envelope[aria-expanded="false"]:hover { transform: translateY(-3%) rotate(-3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #santa-concept .santa-photo-stage,
+    #santa-concept .santa-photo-stage * { transition: none; }
+  }
+  #santa-concept .santa-message { margin-block: 1rem; }
+  #santa-concept .santa-error, #santa-concept .santa-danger { color: var(--berry-deep); }
+  #santa-concept .santa-primary:is(a), #santa-concept .santa-secondary:is(a) { text-decoration: none; }
+  #santa-concept .santa-settings > label, #santa-concept .santa-rule-field { margin-bottom: .6rem; }
+  #santa-concept .santa-game-list { list-style: none; padding: 0; margin: 1rem 0; }
+  #santa-concept .santa-game-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; justify-content: space-between; border-bottom: 1px solid var(--fine-line); padding: .8rem 0; }
+  #santa-concept .santa-game-list a { font-weight: 600; color: var(--fir); overflow-wrap: anywhere; }
+  #santa-concept .santa-game-list span { color: var(--secondary-ink); }
+  #santa-concept .santa-game-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem; }
+  #santa-concept .santa-games-actions { justify-content: start; align-items: center; margin-top: 1.25rem; }
+  #santa-concept .santa-key { border: 1px solid var(--fine-line); padding: 1rem; background: var(--surface); }
+  #santa-concept .santa-key h2 { margin-bottom: .4rem; }
+  #santa-concept .santa-key-actions, #santa-concept .santa-organizer-actions { display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-items: baseline; margin-top: .65rem; }
+  #santa-concept .santa-key-actions details { border: 0; min-width: 0; }
+  #santa-concept .santa-key-actions details:not([open]) .santa-key-hide,
+  #santa-concept .santa-key-actions details[open] .santa-key-show { display: none; }
+  #santa-concept .santa-key code { overflow-wrap: anywhere; user-select: all; }
+  #santa-concept .santa-user-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #santa-concept .santa-update { display: inline-block; margin-left: .55rem; font-size: .83rem; color: var(--secondary-ink); }
+  #santa-dialog { color: var(--ink); background: var(--surface); border: 1px solid var(--fine-line); border-radius: .55rem; width: min(calc(100% - 2rem), 32rem); padding: clamp(1rem, 4vw, 1.75rem); }
+  #santa-dialog::backdrop { background: #2117108c; }
+  #santa-concept .santa-dialog-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; }
+  #santa-concept .santa-dialog-heading h2 { color: var(--berry-deep); }
+  #santa-toast { position: fixed; z-index: 1; bottom: 1rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); background: var(--fir); color: var(--surface); border-radius: .35rem; padding: .65rem 1rem; }
+  @media (max-width: 620px) {
+    #santa-concept .santa-hero { min-height: auto; }
+  }

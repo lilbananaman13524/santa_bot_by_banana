@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7ecdb">
+  <title>Тайный Санта</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="santa-concept">
+  <div class="santa-page">
+    <header class="santa-top">
+      <button type="button" class="santa-brand" data-screen="home"><span class="santa-spark" aria-hidden="true"></span>Тайный Санта</button>
+      <button type="button" class="santa-link" data-screen="games">Мои игры</button>
+    </header>
+    <main id="santa-content"></main>
+    <div id="santa-toast" role="status" hidden></div>
+    <dialog id="santa-dialog" aria-labelledby="santa-dialog-title"></dialog>
+  </div>
+</div>
+<template id="santa-home">
+<section class="santa-hero" data-view="home">
+      <div class="santa-intro">
+        <span class="santa-foil-rule" aria-hidden="true"><i class="santa-spark"></i></span>
+        <h1>Подарки<br>с секретом</h1>
+        <p>Соберите друзей, проведите жеребьёвку и узнайте, кому готовить подарок. Бесплатно, без регистрации.</p>
+        <div class="santa-actions">
+          <button type="button" class="santa-primary" data-screen="create">Создать комнату</button>
+          <button type="button" class="santa-secondary" data-screen="join">Присоединиться</button>
+        </div>
+      </div>
+      <div class="santa-winter" aria-hidden="true">
+        <span class="santa-flake"></span><span class="santa-flake"></span>
+        <span class="santa-spark"></span><span class="santa-spark"></span>
+      </div>
+      <button type="button" class="santa-tree-button" aria-label="Нарядить ёлку" aria-pressed="false" data-tree>
+        <span class="santa-tree" aria-hidden="true">
+          <span class="santa-tree-trunk"></span>
+          <span class="santa-tree-tier"></span><span class="santa-tree-tier"></span><span class="santa-tree-tier"></span>
+          <span class="santa-tree-decor">
+            <span class="santa-tree-garland">
+              <i class="santa-tree-light" style="--x: 17%; --y: 76%; --light-delay: 1.18s"></i>
+              <i class="santa-tree-light" style="--x: 51%; --y: 98%; --light-delay: 1.25s"></i>
+              <i class="santa-tree-light" style="--x: 84%; --y: 76%; --light-delay: 1.32s"></i>
+            </span>
+            <span class="santa-tree-garland">
+              <i class="santa-tree-light" style="--x: 15%; --y: 73%; --light-delay: 1.67s"></i>
+              <i class="santa-tree-light" style="--x: 38%; --y: 96%; --light-delay: 1.60s"></i>
+              <i class="santa-tree-light" style="--x: 63%; --y: 96%; --light-delay: 1.53s"></i>
+              <i class="santa-tree-light" style="--x: 85%; --y: 73%; --light-delay: 1.46s"></i>
+            </span>
+            <span class="santa-tree-garland">
+              <i class="santa-tree-light" style="--x: 13%; --y: 70%; --light-delay: 1.74s"></i>
+              <i class="santa-tree-light" style="--x: 31%; --y: 92%; --light-delay: 1.81s"></i>
+              <i class="santa-tree-light" style="--x: 51%; --y: 99%; --light-delay: 1.88s"></i>
+              <i class="santa-tree-light" style="--x: 71%; --y: 92%; --light-delay: 1.95s"></i>
+              <i class="santa-tree-light" style="--x: 88%; --y: 70%; --light-delay: 2.02s"></i>
+            </span>
+            <i class="santa-tree-ornament"></i><i class="santa-tree-ornament"></i><i class="santa-tree-ornament"></i>
+            <i class="santa-spark"></i>
+          </span>
+        </span>
+      </button>
+    </section>
+</template>
+</body>
+</html>
